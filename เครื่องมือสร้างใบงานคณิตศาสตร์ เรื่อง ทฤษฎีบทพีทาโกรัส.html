@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<!-- saved from url=(0228)file:///C:/Users/NEO50A/Downloads/%E0%B9%83%E0%B8%9A%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A4%E0%B8%A9%E0%B8%8E%E0%B8%B5%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%B5%E0%B8%97%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%AA.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง ทฤษฎีบทพีทาโกรัส</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง ทฤษฎีบทพีทาโกรัส_files/css2" rel="stylesheet">
+<script src="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง ทฤษฎีบทพีทาโกรัส_files/html2canvas.min.js.download"></script>
+<style>
+:root {
+  --primary: #4f46e5;
+  --dark: #1e1b4b;
+  --secondary: #06b6d4;
+  --accent: #f59e0b;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --paper1: #eef2ff;
+  --paper2: #ecfeff;
+  --border: #c7d2fe;
+  --card: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #64748b;
+}
+[data-theme="2"] {
+  --primary: #0284c7;
+  --dark: #0c4a6e;
+  --secondary: #38bdf8;
+  --accent: #0ea5e9;
+  --paper1: #f0f9ff;
+  --paper2: #e0f2fe;
+  --border: #bae6fd;
+  --card: #dbeafe;
+}
+[data-theme="3"] {
+  --primary: #059669;
+  --dark: #064e3b;
+  --secondary: #34d399;
+  --accent: #d97706;
+  --paper1: #ecfdf5;
+  --paper2: #f0fdf4;
+  --border: #a7f3d0;
+  --card: #d1fae5;
+}
+[data-theme="4"] {
+  --primary: #e11d48;
+  --dark: #881337;
+  --secondary: #fb7185;
+  --accent: #f59e0b;
+  --paper1: #fff1f2;
+  --paper2: #fffbeb;
+  --border: #fecdd3;
+  --card: #ffe4e6;
+}
+[data-theme="5"] {
+  --primary: #334155;
+  --dark: #0f172a;
+  --secondary: #64748b;
+  --accent: #475569;
+  --paper1: #f8fafc;
+  --paper2: #f1f5f9;
+  --border: #cbd5e1;
+  --card: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: 
+    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.14) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.14) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+    #f8fafc;
+  min-height: 100vh;
+  font-family: 'Kanit', sans-serif;
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1460px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Control Panel - Modern Glassmorphism */
+.panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.03);
+  padding: 24px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--paper1), var(--paper2));
+  color: var(--dark);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.panel h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin: 14px 0;
+}
+
+.field { margin: 12px 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #334155;
+}
+.badge-max {
+  font-size: 11px;
+  background: var(--paper1);
+  color: var(--primary);
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font: 400 14px 'Kanit', sans-serif;
+  background: #ffffff;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+/* Theme Selector */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 7px 4px;
+  background: white;
+  cursor: pointer;
+  font: 400 11.5px 'Kanit', sans-serif;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+.theme-btn:hover { border-color: #cbd5e1; transform: translateY(-1px); }
+.theme-btn .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.6);
+}
+.theme-btn.active {
+  border-color: var(--primary);
+  background: var(--paper1);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 12px;
+  color: white;
+  font: 500 14px 'Kanit', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.18);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1.5px); }
+.btn:active { transform: translateY(0); }
+.btn-full { grid-column: 1 / -1; }
+.generate { background: linear-gradient(135deg, var(--primary), var(--dark)); }
+.answers { background: linear-gradient(135deg, #10b981, #059669); }
+.print { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+.jpg { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+
+.note {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 11px 13px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.note strong { color: var(--dark); }
+
+/* Preview Area */
+.preview {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+  padding: 20px 24px 30px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.preview-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-pill {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: #334155;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+/* A4 Sheet Styling */
+.sheet {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 32px 36px 26px;
+  min-height: 1120px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.sheet:not(:first-child) {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Decorative Top Banner - Modern Geometric Accent */
+.sheet-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--paper1) 0%, #ffffff 55%, var(--paper2) 100%);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.sheet-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, var(--primary) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--primary) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.sheet-banner::after {
+  content: "a² + b² = c²";
+  position: absolute;
+  right: 145px;
+  bottom: -10px;
+  font-family: 'Sarabun', serif;
+  font-size: 54px;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.06;
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+.banner-left { position: relative; z-index: 1; }
+.subject-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.sheet-banner h1 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.25;
+}
+.sheet-subtitle {
+  font-size: 13.5px;
+  color: #475569;
+  margin: 3px 0 0;
+}
+
+.banner-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.set-badge {
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+.level-badge {
+  font-size: 11.5px;
+  color: var(--dark);
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* Student Info Box */
+.student-bar {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.9fr;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+.info-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: #334155;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.info-box strong {
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted #94a3b8;
+  height: 16px;
+}
+.score-box {
+  background: var(--paper1);
+  border: 1.5px solid var(--border);
+  justify-content: center;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Instruction Callout */
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: 9px 14px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 14px;
+}
+.instruction-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--paper1);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Questions Grid */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 14px;
+  flex: 1;
+  align-content: start;
+}
+
+.q {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid var(--card);
+  border-radius: 14px;
+  padding: 11px 13px;
+  min-height: 108px;
+  break-inside: avoid;
+  transition: border-color 0.2s ease;
+}
+.q-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.q-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+}
+.num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.expr {
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.42;
+}
+.expr .var-hl {
+  color: var(--primary);
+  font-weight: 700;
+}
+.expr sup, .blank sup, .work-line sup, .formula-hint sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Right Triangle SVG Box */
+.tri-box {
+  flex-shrink: 0;
+  width: 112px;
+  height: 82px;
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.tri-box svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Answer / Workspace Area */
+.q-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+}
+.ans-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.blank {
+  min-width: 145px;
+  height: 25px;
+  border-bottom: 1.5px dotted #94a3b8;
+  text-align: center;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 0 10px;
+}
+
+/* Show-Work Mode */
+.questions.work-mode .q {
+  min-height: 152px;
+}
+.work-lines {
+  display: none;
+  margin-top: 8px;
+}
+.questions.work-mode .work-lines {
+  display: block;
+}
+.work-line {
+  min-height: 24px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 12.5px;
+  color: #047857;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Revealed Answer State */
+.show-answers .blank {
+  border-bottom: 0;
+  background: var(--green-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 7px;
+  height: auto;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1.5px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+.author-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dark);
+}
+.formula-hint {
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 3px 11px;
+  border-radius: 8px;
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.saving {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  body { padding: 14px; }
+  .app { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .sheet { padding: 24px 20px; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .sheet-banner { flex-direction: column; align-items: flex-start; }
+  .banner-right { align-items: flex-start; flex-direction: row; }
+  .student-bar { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  body { padding: 0; background: #ffffff; }
+  .app { display: block; max-width: none; }
+  .panel, .preview-head { display: none !important; }
+  .preview { padding: 0; border: 0; box-shadow: none; background: #ffffff; border-radius: 0; }
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    min-height: 278mm;
+    padding: 8mm 10mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .q { break-inside: avoid; }
+  @page { size: A4; margin: 6mm; }
+}
+</style>
+</head>
+<body data-theme="1">
+
+<div class="app">
+  <aside class="panel">
+    <div class="brand-badge">📐 Math Phanom • Geometry Studio</div>
+    <h1>ใบงานทฤษฎีบทพีทาโกรัส</h1>
+    <p class="sub">สร้างโจทย์รูปสามเหลี่ยมมุมฉากพร้อมภาพประกอบอัตโนมัติ</p>
+
+    <div class="field">
+      <label for="schoolName">ชื่อรายวิชา / หัวข้อย่อย</label>
+      <input id="schoolName" type="text" value="คณิตศาสตร์พื้นฐาน • สมบัติของรูปสามเหลี่ยมมุมฉาก" placeholder="ระบุชื่อรายวิชาหรือระดับชั้น">
+    </div>
+
+    <div class="field">
+      <label for="mode">รูปแบบโจทย์พีทาโกรัส</label>
+      <select id="mode">
+        <option value="find_c">1. หาด้านตรงข้ามมุมฉาก (c² = a² + b²)</option>
+        <option value="find_ab">2. หาด้านประกอบมุมฉาก (a² = c² − b²)</option>
+        <option value="check_right">3. ตรวจสอบรูปสามเหลี่ยมมุมฉาก (บทกลับ)</option>
+        <option value="word_problem">4. โจทย์ประยุกต์ในชีวิตประจำวัน</option>
+        <option value="mixed" selected="">แบบผสมทุกรูปแบบ (แนะนำ)</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="count">จำนวนข้อ / แผ่น</label>
+        <input id="count" type="number" min="1" max="30" value="8">
+      </div>
+      <div class="field">
+        <label for="sheetCount">จำนวนชุด (แผ่น) <span class="badge-max">สูงสุด 40</span></label>
+        <input id="sheetCount" type="number" min="1" max="40" value="1">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="maxNum">ชุดตัวเลขพีทาโกรัส</label>
+        <select id="maxNum">
+          <option value="1">ชุดพื้นฐาน (3-4-5, 5-12-13)</option>
+          <option value="2" selected="">ชุดมาตรฐาน (รวม 8-15-17, 7-24-25)</option>
+          <option value="3">ชุดขยายพหุคูณ (ตัวเลขหลากหลาย)</option>
+          <option value="4">ชุดท้าทาย (รวมติดรากที่สอง √)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">ระดับความยาก</label>
+        <select id="level">
+          <option value="easy">ง่าย</option>
+          <option value="medium" selected="">ปานกลาง</option>
+          <option value="hard">ยาก</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" id="levelHint">ปานกลาง: ผสมการหาด้าน c, ด้าน a/b และบทกลับพีทาโกรัส</div>
+
+    <div class="field">
+      <label for="layoutStyle">รูปแบบพื้นที่ตอบของนักเรียน</label>
+      <select id="layoutStyle">
+        <option value="compact" selected="">ช่องเติมคำตอบ (กะทัดรัด)</option>
+        <option value="work">มีบรรทัดแสดงวิธีทำ + ช่องตอบ</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>ธีมสีใบงาน</label>
+      <div class="theme-row">
+        <button type="button" data-t="1" class="theme-btn active"><span class="dot" style="background:#4f46e5"></span>คราม</button>
+        <button type="button" data-t="2" class="theme-btn"><span class="dot" style="background:#0284c7"></span>ฟ้า</button>
+        <button type="button" data-t="3" class="theme-btn"><span class="dot" style="background:#059669"></span>เขียว</button>
+        <button type="button" data-t="4" class="theme-btn"><span class="dot" style="background:#e11d48"></span>โรส</button>
+        <button type="button" data-t="5" class="theme-btn"><span class="dot" style="background:#334155"></span>เทา</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn generate btn-full" id="new">⟳ สุ่มโจทย์ชุดใหม่</button>
+      <button type="button" class="btn answers btn-full" id="toggle">✓ แสดงเฉลย</button>
+      <button type="button" class="btn print" id="pdf">▣ พิมพ์ / PDF</button>
+      <button type="button" class="btn jpg" id="image">▧ บันทึก JPG</button>
+    </div>
+
+    <div class="note">
+      <strong>สูตรสำคัญทฤษฎีบทพีทาโกรัส:</strong><br>
+      • หาด้านตรงข้ามมุมฉาก: c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup><br>
+      • หาด้านประกอบมุมฉาก: a<sup>2</sup> = c<sup>2</sup> − b<sup>2</sup><br>
+      • บทกลับ: ถ้า c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> จะเป็นสามเหลี่ยมมุมฉาก
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="preview-head">
+      <h2>📄 ตัวอย่างใบงานขนาด A4</h2>
+      <span class="preview-pill" id="total">1 แผ่น • 8 ข้อต่อแผ่น</span>
+    </div>
+    <div id="sheets">
+    <section class="sheet ">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">📐 ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง ทฤษฎีบทพีทาโกรัส</h1>
+          <p class="sheet-subtitle">คณิตศาสตร์พื้นฐาน • สมบัติของรูปสามเหลี่ยมมุมฉาก</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ 1 / 1</div>
+          <span class="level-badge">ระดับปานกลาง</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / 8</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงใช้ทฤษฎีบทพีทาโกรัสและบทกลับในการหาคำตอบที่ถูกต้องในแต่ละข้อต่อไปนี้</span>
+      </div>
+
+      <div class="questions ">
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">1</span>
+                <span class="expr">รูปสามเหลี่ยมที่มีด้านยาว <strong>4, 3, 5</strong> หน่วย เป็นสามเหลี่ยมมุมฉากหรือไม่</span>
+              </div>
+              
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">2</span>
+                <span class="expr">ขึงลวดสลิงยาว 13 เมตร จากยอดเสาธงสูง 5 เมตร ลงมายึดที่พื้น จุดยึดห่างจากโคนเสากี่เมตร</span>
+              </div>
+              <div class="tri-box"><svg viewBox="0 0 112 82">
+      <polygon points="88,16 88,66 26,66" fill="rgba(99, 102, 241, 0.08)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"></polygon>
+      <polyline points="88,57 79,57 79,66" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+      <text x="93" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start"><tspan fill="#0f172a" font-weight="600">5</tspan></text>
+      <text x="57" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle"><tspan fill="var(--primary)" font-weight="700">x</tspan></text>
+      <text x="52" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end"><tspan fill="#0f172a" font-weight="600">13</tspan></text>
+    </svg></div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">3</span>
+                <span class="expr">จงหาค่าของ <span class="var-hl">k</span> เมื่อด้านประกอบมุมฉากยาว 16 และ 30 หน่วย</span>
+              </div>
+              <div class="tri-box"><svg viewBox="0 0 112 82">
+      <polygon points="24,16 24,66 86,66" fill="rgba(99, 102, 241, 0.08)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"></polygon>
+      <polyline points="24,57 33,57 33,66" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+      <text x="19" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end"><tspan fill="#0f172a" font-weight="600">16</tspan></text>
+      <text x="55" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle"><tspan fill="#0f172a" font-weight="600">30</tspan></text>
+      <text x="60" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start"><tspan fill="var(--primary)" font-weight="700">k</tspan></text>
+    </svg></div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">4</span>
+                <span class="expr">จงหาค่าของ <span class="var-hl">y</span> เมื่อด้านประกอบมุมฉากยาว 4 และ 3 หน่วย</span>
+              </div>
+              <div class="tri-box"><svg viewBox="0 0 112 82">
+      <polygon points="88,16 88,66 26,66" fill="rgba(99, 102, 241, 0.08)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"></polygon>
+      <polyline points="88,57 79,57 79,66" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+      <text x="93" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start"><tspan fill="#0f172a" font-weight="600">4</tspan></text>
+      <text x="57" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle"><tspan fill="#0f172a" font-weight="600">3</tspan></text>
+      <text x="52" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end"><tspan fill="var(--primary)" font-weight="700">y</tspan></text>
+    </svg></div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">5</span>
+                <span class="expr">รูปสี่เหลี่ยมผืนผ้ากว้าง 4 ซม. ยาว 3 ซม. เส้นทแยงมุมของรูปนี้ยาวกี่เซนติเมตร</span>
+              </div>
+              <div class="tri-box"><svg viewBox="0 0 112 82">
+      <polygon points="24,16 24,66 86,66" fill="rgba(99, 102, 241, 0.08)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"></polygon>
+      <polyline points="24,57 33,57 33,66" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+      <text x="19" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end"><tspan fill="#0f172a" font-weight="600">4</tspan></text>
+      <text x="55" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle"><tspan fill="#0f172a" font-weight="600">3</tspan></text>
+      <text x="60" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start"><tspan fill="var(--primary)" font-weight="700">d</tspan></text>
+    </svg></div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">6</span>
+                <span class="expr">รูปสามเหลี่ยมที่มีด้านยาว <strong>17, 8, 15</strong> หน่วย เป็นสามเหลี่ยมมุมฉากหรือไม่</span>
+              </div>
+              
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">7</span>
+                <span class="expr">จงหาค่าของ <span class="var-hl">y</span> จากรูปสามเหลี่ยมมุมฉากที่กำหนดให้</span>
+              </div>
+              <div class="tri-box"><svg viewBox="0 0 112 82">
+      <polygon points="24,16 24,66 86,66" fill="rgba(99, 102, 241, 0.08)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"></polygon>
+      <polyline points="24,57 33,57 33,66" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+      <text x="19" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end"><tspan fill="#0f172a" font-weight="600">10</tspan></text>
+      <text x="55" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle"><tspan fill="var(--primary)" font-weight="700">y</tspan></text>
+      <text x="60" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start"><tspan fill="#0f172a" font-weight="600">26</tspan></text>
+    </svg></div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">8</span>
+                <span class="expr">จงหาค่าของ <span class="var-hl">x</span> จากรูปสามเหลี่ยมมุมฉากที่กำหนดให้</span>
+              </div>
+              <div class="tri-box"><svg viewBox="0 0 112 82">
+      <polygon points="24,16 24,66 86,16" fill="rgba(99, 102, 241, 0.08)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"></polygon>
+      <polyline points="24,25 33,25 33,16" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+      <text x="19" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end"><tspan fill="var(--primary)" font-weight="700">x</tspan></text>
+      <text x="55" y="12" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle"><tspan fill="#0f172a" font-weight="600">48</tspan></text>
+      <text x="60" y="48" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start"><tspan fill="#0f172a" font-weight="600">50</tspan></text>
+    </svg></div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+      </div>
+
+      <footer class="sheet-footer">
+        <span class="author-tag">ผู้จัดทำ : <strong>นายณัฐพร บำรุงวงค์</strong> เลขที่ 3 ชั้น ม.6/1</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา • c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></span>
+      </footer>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="saving" id="saving">กำลังสร้างไฟล์ภาพความละเอียดสูง กรุณารอสักครู่…</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let worksheets = [], answersVisible = false;
+
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+// ชุดเลขสามพีทาโกรัสพื้นฐาน (Pythagorean Triples)
+const BASE_TRIPLES = [
+  [3, 4, 5],
+  [5, 12, 13],
+  [8, 15, 17],
+  [7, 24, 25],
+  [9, 40, 41],
+  [11, 60, 61],
+  [12, 35, 37],
+  [20, 21, 29]
+];
+
+// สร้างรูปสามเหลี่ยมมุมฉาก SVG แบบสุ่มทิศทางการวาง (4 ทิศ) เพื่อไม่ให้จำเจ
+function renderTriangleSVG(labelA, labelB, labelC, orientation) {
+  // orientation: 0 = มุมฉากซ้ายล่าง, 1 = มุมฉากขวาล่าง, 2 = มุมฉากซ้ายบน, 3 = มุมฉากขวาบน
+  const stroke = "var(--primary)";
+  const fill = "rgba(99, 102, 241, 0.08)";
+  const textFill = "#0f172a";
+  const varFill = "var(--primary)";
+
+  const fmtLabel = (val) => {
+    const isVar = /^[a-zA-Z]$/.test(String(val));
+    return `<tspan fill="${isVar ? varFill : textFill}" font-weight="${isVar ? '700' : '600'}">${val}</tspan>`;
+  };
+
+  if (orientation === 0) {
+    // มุมฉากซ้ายล่าง (24,66) -> บน (24,16) -> ขวา (86,66)
+    return `<svg viewBox="0 0 112 82">
+      <polygon points="24,16 24,66 86,66" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="24,57 33,57 33,66" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <text x="19" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end">${fmtLabel(labelA)}</text>
+      <text x="55" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle">${fmtLabel(labelB)}</text>
+      <text x="60" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start">${fmtLabel(labelC)}</text>
+    </svg>`;
+  } else if (orientation === 1) {
+    // มุมฉากขวาล่าง (88,66) -> บน (88,16) -> ซ้าย (26,66)
+    return `<svg viewBox="0 0 112 82">
+      <polygon points="88,16 88,66 26,66" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="88,57 79,57 79,66" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <text x="93" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start">${fmtLabel(labelA)}</text>
+      <text x="57" y="78" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle">${fmtLabel(labelB)}</text>
+      <text x="52" y="37" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end">${fmtLabel(labelC)}</text>
+    </svg>`;
+  } else if (orientation === 2) {
+    // มุมฉากซ้ายบน (24,16) -> ล่าง (24,66) -> ขวา (86,16)
+    return `<svg viewBox="0 0 112 82">
+      <polygon points="24,16 24,66 86,16" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="24,25 33,25 33,16" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <text x="19" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end">${fmtLabel(labelA)}</text>
+      <text x="55" y="12" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle">${fmtLabel(labelB)}</text>
+      <text x="60" y="48" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start">${fmtLabel(labelC)}</text>
+    </svg>`;
+  } else {
+    // มุมฉากขวาบน (88,16) -> ล่าง (88,66) -> ซ้าย (26,16)
+    return `<svg viewBox="0 0 112 82">
+      <polygon points="88,16 88,66 26,16" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="88,25 79,25 79,16" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <text x="93" y="45" font-size="11" font-family="Sarabun, sans-serif" text-anchor="start">${fmtLabel(labelA)}</text>
+      <text x="57" y="12" font-size="11" font-family="Sarabun, sans-serif" text-anchor="middle">${fmtLabel(labelB)}</text>
+      <text x="52" y="48" font-size="11" font-family="Sarabun, sans-serif" text-anchor="end">${fmtLabel(labelC)}</text>
+    </svg>`;
+  }
+}
+
+// ลดรูปกรณฑ์ที่สอง เช่น √20 -> 2√5
+function simplifyRadical(n) {
+  let outside = 1;
+  let inside = n;
+  for (let i = 2; i * i <= inside; i++) {
+    while (inside % (i * i) === 0) {
+      outside *= i;
+      inside /= (i * i);
+    }
+  }
+  if (inside === 1) return `${outside}`;
+  if (outside === 1) return `√${inside}`;
+  return `${outside}√${inside}`;
+}
+
+function getTriple(maxNum, level) {
+  // โหมดชุดท้าทาย (ติดรากที่สอง)
+  if (maxNum === 4 && rand(0, 1) === 0) {
+    const a = rand(2, level === "easy" ? 5 : 9);
+    let b = rand(2, level === "easy" ? 6 : 10);
+    const cSq = a * a + b * b;
+    const root = Math.round(Math.sqrt(cSq));
+    if (root * root !== cSq) {
+      return { a, b, c: simplifyRadical(cSq), cSq, isRadical: true };
+    }
+  }
+
+  let poolSize = maxNum === 1 ? 2 : maxNum === 2 ? 4 : BASE_TRIPLES.length;
+  const base = BASE_TRIPLES[rand(0, poolSize - 1)];
+  let mult = 1;
+  if (maxNum === 3) {
+    mult = level === "easy" ? rand(2, 3) : rand(2, 5);
+  } else if (level === "medium" && rand(0, 1) === 0) {
+    mult = 2;
+  } else if (level === "hard") {
+    mult = rand(2, 4);
+  }
+
+  let [a, b, c] = base.map(v => v * mult);
+  if (rand(0, 1) === 0) [a, b] = [b, a];
+  return { a, b, c, cSq: c * c, isRadical: false };
+}
+
+function makeQuestion(kind, level, maxNum) {
+  const orientation = rand(0, 3);
+  const vars = ["x", "y", "c", "m", "k"];
+  const vName = vars[rand(0, vars.length - 1)];
+
+  // 1. หาความยาวด้านตรงข้ามมุมฉาก (c)
+  if (kind === "find_c") {
+    const t = getTriple(maxNum, level);
+    const svg = renderTriangleSVG(t.a, t.b, vName, orientation);
+    const expr = `จงหาค่าของ <span class="var-hl">${vName}</span> เมื่อด้านประกอบมุมฉากยาว ${t.a} และ ${t.b} หน่วย`;
+    const ans = `${vName} = ${t.c}`;
+    const explanation = `${vName}<sup>2</sup> = ${t.a}<sup>2</sup> + ${t.b}<sup>2</sup> = ${t.a*t.a} + ${t.b*t.b} = ${t.cSq} ⇒ ${vName} = ${t.c}`;
+    return { key: `c-${t.a}-${t.b}`, expr, svg, ans, explanation };
+  }
+
+  // 2. หาความยาวด้านประกอบมุมฉาก (a หรือ b)
+  if (kind === "find_ab") {
+    const t = getTriple(maxNum === 4 ? 2 : maxNum, level);
+    const unknownIsA = rand(0, 1) === 0;
+    const knownLeg = unknownIsA ? t.b : t.a;
+    const ansVal = unknownIsA ? t.a : t.b;
+    const svg = unknownIsA
+      ? renderTriangleSVG(vName, knownLeg, t.c, orientation)
+      : renderTriangleSVG(knownLeg, vName, t.c, orientation);
+    const expr = `จงหาค่าของ <span class="var-hl">${vName}</span> จากรูปสามเหลี่ยมมุมฉากที่กำหนดให้`;
+    const ans = `${vName} = ${ansVal}`;
+    const explanation = `${vName}<sup>2</sup> = ${t.c}<sup>2</sup> − ${knownLeg}<sup>2</sup> = ${t.c*t.c} − ${knownLeg*knownLeg} = ${ansVal*ansVal} ⇒ ${vName} = ${ansVal}`;
+    return { key: `ab-${t.c}-${knownLeg}`, expr, svg, ans, explanation };
+  }
+
+  // 3. ตรวจสอบรูปสามเหลี่ยมมุมฉาก (บทกลับของทฤษฎีบทพีทาโกรัส)
+  if (kind === "check_right") {
+    const isRight = rand(0, 1) === 0;
+    const t = getTriple(maxNum === 4 ? 2 : maxNum, level);
+    let sides = [t.a, t.b, t.c];
+    if (!isRight) {
+      // ปรับด้านใดด้านหนึ่งให้ไม่เป็นมุมฉาก
+      const delta = rand(0, 1) === 0 ? 1 : -1;
+      sides[2] = Math.max(sides[1] + 1, sides[2] + delta);
+      if (sides[0]**2 + sides[1]**2 === sides[2]**2) sides[2] += 1;
+    }
+    const maxSide = Math.max(...sides);
+    const others = sides.filter(x => x !== maxSide);
+    if (others.length < 2) others.push(maxSide); // กรณีด้านเท่ากัน
+
+    // สลับลำดับการแสดงตัวเลข
+    const shuffled = [...sides].sort(() => Math.random() - 0.5);
+    const expr = `รูปสามเหลี่ยมที่มีด้านยาว <strong>${shuffled[0]}, ${shuffled[1]}, ${shuffled[2]}</strong> หน่วย เป็นสามเหลี่ยมมุมฉากหรือไม่`;
+    const ans = isRight ? "เป็นสามเหลี่ยมมุมฉาก" : "ไม่เป็นสามเหลี่ยมมุมฉาก";
+    const sumOtherSq = others[0]**2 + others[1]**2;
+    const maxSq = maxSide**2;
+    const explanation = `${maxSide}<sup>2</sup> = ${maxSq} ${isRight ? "=" : "≠"} ${others[0]}<sup>2</sup> + ${others[1]}<sup>2</sup> (${sumOtherSq})`;
+    return { key: `chk-${shuffled.join("-")}`, expr, svg: "", ans, explanation };
+  }
+
+  // 4. โจทย์ประยุกต์ในชีวิตประจำวัน
+  if (kind === "word_problem") {
+    const scenarios = [
+      () => {
+        const t = getTriple(2, "easy");
+        return {
+          key: `wp-ladder-${t.a}-${t.c}`,
+          expr: `พาดบันไดยาว ${t.c} เมตร กับกำแพง โคนบันไดห่างกำแพง ${t.a} เมตร ปลายบันไดสูงจากพื้นกี่เมตร`,
+          svg: renderTriangleSVG("h", t.a, t.c, 0),
+          ans: `${t.b} เมตร`,
+          explanation: `h<sup>2</sup> = ${t.c}<sup>2</sup> − ${t.a}<sup>2</sup> = ${t.b*t.b} ⇒ h = ${t.b} เมตร`
+        };
+      },
+      () => {
+        const t = getTriple(2, "easy");
+        return {
+          key: `wp-walk-${t.a}-${t.b}`,
+          expr: `เดินไปทางทิศเหนือ ${t.a} กม. แล้วเลี้ยวไปทางทิศตะวันออก ${t.b} กม. จะอยู่ห่างจากจุดเริ่มต้นกี่ กม.`,
+          svg: renderTriangleSVG(t.a, t.b, "d", 0),
+          ans: `${t.c} กิโลเมตร`,
+          explanation: `d<sup>2</sup> = ${t.a}<sup>2</sup> + ${t.b}<sup>2</sup> = ${t.c*t.c} ⇒ d = ${t.c} กม.`
+        };
+      },
+      () => {
+        const t = getTriple(2, "easy");
+        return {
+          key: `wp-rect-${t.a}-${t.b}`,
+          expr: `รูปสี่เหลี่ยมผืนผ้ากว้าง ${t.a} ซม. ยาว ${t.b} ซม. เส้นทแยงมุมของรูปนี้ยาวกี่เซนติเมตร`,
+          svg: renderTriangleSVG(t.a, t.b, "d", 0),
+          ans: `${t.c} เซนติเมตร`,
+          explanation: `d<sup>2</sup> = ${t.a}<sup>2</sup> + ${t.b}<sup>2</sup> = ${t.c*t.c} ⇒ d = ${t.c} ซม.`
+        };
+      },
+      () => {
+        const t = getTriple(2, "easy");
+        return {
+          key: `wp-pole-${t.a}-${t.c}`,
+          expr: `ขึงลวดสลิงยาว ${t.c} เมตร จากยอดเสาธงสูง ${t.a} เมตร ลงมายึดที่พื้น จุดยึดห่างจากโคนเสากี่เมตร`,
+          svg: renderTriangleSVG(t.a, "x", t.c, 1),
+          ans: `${t.b} เมตร`,
+          explanation: `x<sup>2</sup> = ${t.c}<sup>2</sup> − ${t.a}<sup>2</sup> = ${t.b*t.b} ⇒ x = ${t.b} เมตร`
+        };
+      }
+    ];
+    return scenarios[rand(0, scenarios.length - 1)]();
+  }
+
+  return makeQuestion("find_c", level, maxNum);
+}
+
+function generate() {
+  const count = Math.max(1, Math.min(30, Number($("count").value) || 8));
+  $("count").value = count;
+  const sheetCount = Math.max(1, Math.min(40, Number($("sheetCount").value) || 1));
+  $("sheetCount").value = sheetCount;
+
+  const maxNum = Number($("maxNum").value);
+  const level = $("level").value;
+  const mode = $("mode").value;
+
+  const allKinds = ["find_c", "find_ab", "check_right", "word_problem"];
+  const kinds = mode === "mixed" ? allKinds : [mode];
+
+  const globallySeen = new Set();
+  worksheets = [];
+
+  for (let page = 0; page < sheetCount; page++) {
+    const items = [], seen = new Set();
+    let tries = 0;
+    while (items.length < count && tries < count * sheetCount * 160) {
+      tries++;
+      const kind = mode === "mixed" ? kinds[items.length % kinds.length] : kinds[0];
+      const q = makeQuestion(kind, level, maxNum);
+      if (!seen.has(q.key) && !globallySeen.has(q.key)) {
+        seen.add(q.key);
+        globallySeen.add(q.key);
+        items.push(q);
+      }
+    }
+    let fallback = 0;
+    while (items.length < count && fallback < count * 120) {
+      fallback++;
+      const q = makeQuestion(kinds[rand(0, kinds.length - 1)], level, maxNum);
+      if (!seen.has(q.key)) {
+        seen.add(q.key);
+        items.push(q);
+      }
+    }
+    if (mode === "mixed") {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+    worksheets.push(items);
+  }
+  render();
+}
+
+function render() {
+  const levelNames = { easy: "ระดับง่าย", medium: "ระดับปานกลาง", hard: "ระดับท้าทาย" };
+  const levelText = levelNames[$("level").value];
+  const isWorkMode = $("layoutStyle").value === "work";
+  const subtitle = $("schoolName").value.trim() || "คณิตศาสตร์พื้นฐาน • สมบัติของรูปสามเหลี่ยมมุมฉาก";
+
+  $("total").textContent = `${worksheets.length} แผ่น • ${$("count").value || 8} ข้อต่อแผ่น`;
+
+  $("sheets").innerHTML = worksheets.map((items, page) => `
+    <section class="sheet ${answersVisible ? "show-answers" : ""}">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">📐 ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง ทฤษฎีบทพีทาโกรัส</h1>
+          <p class="sheet-subtitle">${escapeHtml(subtitle)}</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ ${page + 1} / ${worksheets.length}</div>
+          <span class="level-badge">${levelText}</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / ${items.length}</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงใช้ทฤษฎีบทพีทาโกรัสและบทกลับในการหาคำตอบที่ถูกต้องในแต่ละข้อต่อไปนี้</span>
+      </div>
+
+      <div class="questions ${isWorkMode ? "work-mode" : ""}">
+        ${items.map((q, i) => `
+          <div class="q">
+            <div class="q-main">
+              <div class="q-left">
+                <span class="num">${i + 1}</span>
+                <span class="expr">${q.expr}</span>
+              </div>
+              ${q.svg ? `<div class="tri-box">${q.svg}</div>` : ""}
+            </div>
+            <div class="work-lines">
+              <div class="work-line">${answersVisible ? "วิธีคิด: " + q.explanation : ""}</div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">${answersVisible ? "เฉลย =" : "ตอบ"}</span>
+              <span class="blank">${answersVisible ? q.ans : ""}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <footer class="sheet-footer">
+        <span class="author-tag">ผู้จัดทำ : <strong>นายณัฐพร บำรุงวงค์</strong> เลขที่ 3 ชั้น ม.6/1</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา • c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></span>
+      </footer>
+    </section>
+  `).join("");
+
+  $("toggle").textContent = answersVisible ? "✕ ซ่อนเฉลย" : "✓ แสดงเฉลย";
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+$("new").addEventListener("click", generate);
+$("toggle").addEventListener("click", () => { answersVisible = !answersVisible; render(); });
+$("pdf").addEventListener("click", () => window.print());
+
+$("image").addEventListener("click", async () => {
+  const overlay = $("saving");
+  overlay.style.display = "flex";
+  try {
+    await document.fonts.ready;
+    const sheets = document.querySelectorAll(".sheet");
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await html2canvas(sheets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.96);
+      a.download = `${answersVisible ? "เฉลย" : "ใบงาน"}-ทฤษฎีบทพีทาโกรัส-ชุดที่-${i + 1}.jpg`;
+      a.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch (e) {
+    alert("ไม่สามารถสร้างไฟล์ JPG ได้ กรุณาลองใหม่");
+    console.error(e);
+  } finally {
+    overlay.style.display = "none";
+  }
+});
+
+["mode", "count", "sheetCount", "maxNum", "level"].forEach(id => $(id).addEventListener("change", generate));
+["layoutStyle", "schoolName"].forEach(id => $(id).addEventListener("input", render));
+
+$("level").addEventListener("change", () => {
+  $("levelHint").textContent = {
+    easy: "ง่าย: เน้นชุดเลขพีทาโกรัสพื้นฐาน ตัวเลขไม่ซับซ้อน",
+    medium: "ปานกลาง: ผสมการหาด้าน c, ด้าน a/b และบทกลับพีทาโกรัส",
+    hard: "ยาก: ตัวเลขพหุคูณขนาดใหญ่ขึ้น และมีโจทย์ติดค่ารากที่สอง (√)"
+  }[$("level").value];
+});
+
+document.querySelectorAll("[data-t]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.theme = btn.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("active", x === btn));
+  });
+});
+
+generate();
+</script>
+
+
+</body></html>
